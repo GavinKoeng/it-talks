@@ -1,50 +1,69 @@
 # IT-talks
 
-## 🚀 项目愿景
+把信息技术当成**一套完整体系**来讲的科普仓库：计算机怎么跑，程序员怎么干，工具链怎么搭，这套体系里的人又怎么活。
 
-**IT-talks** 致力于构建一个完整的IT知识体系，为IT从业者和爱好者提供系统性的技术科普与见解分享
-- **计算机**: 从底层硬件到上层应用，从二进制逻辑到人机交互，全方位讲解计算机的软硬件运行原理
-- **程序员**: 从程序员角色入手，全方位讲解软硬件开发的各个细节，以及与各类IT相关人员的交互协作
-- **工具链**: 是程序员使用计算机的工具，因此从二者的交互入手，来完整讲解各类编程语言和交互机理
+内容分五块，各自独立成篇，共用一套"分层 + 坐标系"的讲法。
 
-## 🌟 核心理念
+## 目录
 
-与科技交互沟通，同自然和谐相处；深入/浅出相辅相成，专业/通俗完美互补；尊重，理解，开放，促进社会价值产出。
-本仓库建立的初衷是为了将信息技术(IT)本身，作为一套完整的体系来进行科普。
+```
+.
+├── map/                    IT 体系地图：计算机 / 工具链 / 程序员
+│   ├── computers/            计算机：体系原理 · 平台组件 · 业务应用
+│   ├── toolchains/           工具链：语言 · 编译链接 · 运行时（含 tools 笔记）
+│   └── programmers/          程序员：看 XXX · 的 XXX · 与 XXX
+├── navigation/             学习导航：按课程组织的分集 PPT
+│   ├── learning/             编程 · 架构 · 黑客（已开课，架构分集最全）
+│   ├── understanding/        OS · 工程 · 全栈（待开课）
+│   └── focusing/             IT 教育 · IT 未来 · IT 价值（配置中已注释）
+├── common/                 专题长文与口播稿
+│   ├── ai/                   AI 专题：语言演进 · 架构原理 · 调试阅读 · 职业终局 · 产业推演
+│   ├── maphyit/              物理与 IT：用物理体系类比 IT 建模
+│   └── soec/                 个体·经济·社会：十格系列（个人与自然 / 自身 / 他人 / 时代 …）
+├── about.md                关于
+└── .vuepress/              VuePress 2 站点配置
+```
 
-## 🎯 目标受众
+## 五块内容各自在讲什么
 
-- **IT初学者**：想要系统了解IT全貌的新手
-- **技术从业者**：希望扩展技术视野的开发者
-- **技术爱好者**：对IT技术充满好奇的学习者
-- **教育工作者**：需要IT科普素材的老师和培训师
+| 块 | 回答的问题 | 主入口 |
+| --- | --- | --- |
+| IT 体系地图 | 一套 IT 知识，怎么分层才不漏、不重、可对照 | `map/README.md` |
+| 编程学习导航 | 想学编程 / 架构 / 黑客，按什么顺序、看哪些分集 | `navigation/README.md` |
+| AI 专题 | AI 改的不是工具，是分工与权责；语言、架构、调试、职业怎么变 | `common/ai/README.md` |
+| 物理与 IT | 物理是客观世界的第一套建模，能不能反过来校准 IT 的建模语言 | `common/maphyit/README.md` |
+| 个体·经济·社会 | 个人跟自然、自身、他人、时代的关系，误区在哪、怎么处理 | `common/soec/README.md` |
 
-## 🔍 内容特色
+`map/` 里已写实的部分是 `toolchains/`：语言、编译链接、加载运行、解释模拟、监控分析调试都有正文，还带 Qt / PNI / srvroute 三套示例代码；`computers/` 与 `programmers/` 多数还是骨架，逐条状态见各自 README。
 
-- **系统性**：知识结构完整，逻辑清晰
-- **实用性**：结合实际应用场景，避免纯理论
-- **可读性**：通俗易懂的语言，降低学习门槛
-- **前沿性**：紧跟技术发展趋势，保持内容更新
+## 三种内容形态
 
-## 使用说明
+- **长文**：成篇的论述，适合直接读，如 `common/ai/aiprog.md`。
+- **口播逐字稿**：真人出镜用的稿子，一行一句，空行＝停顿换气，`【屏：…】` 是画面提示、不念。字数按两个口径统计：慢速 180 字/分（带停顿）、常规 220 字/分。
+- **PPT / PDF 终稿**：讲课用分集，或已经封版的成稿（`common/*/*.pptx`、`common/*/*.pdf`）。
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+口播稿有两条硬约定：一行不超过 9 个字（长句断行，不切断词）；改动只增不减，确需压缩要先说清压哪一段、为什么。
 
-## 参与贡献
+## 本地预览
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+```bash
+npm install      # Node 20
+npm run dev      # 本地预览
+npm run build    # 构建静态站
+```
 
+站点是 VuePress 2（rc），`base` 固定为 `/it-talks/`，源码目录就是仓库根目录，所以根级 `.md` 会直接变成页面。
 
-## 特技
+## 已知待修
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+- `.github/workflow/deploy.yml` 目录名少了个 s，GitHub Actions 只认 `.github/workflows/`，现在不会触发；里面的 `npm run docs:build` 在 `package.json` 里也不存在（只有 `dev` / `build`）。
+- `.vuepress/config.js` 的侧边栏里，`common/ai/`、`common/maphyit/` 的子项是空的，`common/soec/` 还没进导航。
+- `about.md` 只有一行标题。
+- `common/sel_career.pptx` 还没归入任何主题目录。
+
+## 写作与提交约定
+
+- 一个主题一个目录；目录内 `README.md` 说明这层讲什么、有哪些文件、哪些还是骨架。
+- 文件名用「主题_子题.md」，全小写加下划线，和既有文件保持一致。
+- 提交信息写成 `域: 子域: 动作`，例如 `soec: stage/speaking: second review — education misconceptions, ch10 recut`。
+- 口播稿改完，同步更新文末的「全稿统计」表，字数、时长、分章三项一起改。
